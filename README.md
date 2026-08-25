@@ -99,7 +99,7 @@ http://localhost:8080/customers
 
 入力内容に問題がある場合は、エラーメッセージを表示します。
 
-![顧客登録](customer-list.png)
+![顧客登録](customer-register.png)
 
 ### 顧客詳細
 
@@ -123,7 +123,6 @@ http://localhost:8080/customers
 
 - ログイン機能の追加
 - ページネーションの実装
-- 顧客情報の並べ替え機能
 - UIデザインの改善
 - テストコードの追加
 
