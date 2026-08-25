@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>顧客詳細</title>
+<link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+	
+	<h1>顧客詳細</h1>
+	
+	<div class="customer-info">
+		
+		<div class="customer-row">
+			<span class="customer-label">ID</span>
+			<span th:text="${customer.id}"></span>
+		</div>
+	
+		<div class="customer-row">
+			<span class="customer-label">名前</span>
+			<span th:text="${customer.name}"></span>
+		</div>
+		
+		<div class="customer-row">
+			<span class="customer-label">メール</span>
+			<span th:text="${customer.email}"></span>
+		</div>
+	
+		<div class="customer-row">
+			<span class="customer-label">電話</span>
+			<span th:if="${customer.phone != null and !customer.phone.isEmpty()}"
+			th:text="${customer.phone}"></span>
+			<span th:unless="${customer.phone != null and !customer.phone.isEmpty()}">未登録</span>
+		</div>
+		
+		<div class="customer-row">
+			<span class="customer-label">住所</span>
+			<span th:if="${customer.address != null and !customer.address.isEmpty()}"
+			th:text="${customer.address}"></span>
+			<span th:unless="${customer.address != null and !customer.address.isEmpty()}">未登録</span>
+		</div>
+		
+		<div class="customer-row">
+			<span class="customer-label">登録日時</span>
+			<span th:text="${#temporals.format(customer.createdAt, 'yyyy/MM/dd HH:mm')}"></span>
+		</div>
+		
+		<div class="customer-row">
+			<span class="customer-label">更新日時</span>
+			<span th:text="${#temporals.format(customer.updatedAt, 'yyyy/MM/dd HH:mm')}"></span>	
+		</div>
+	
+	</div>
+	
+	<div class="detail-actions">
+	<a class="edit-button" th:href="@{/customers/{id}/edit(id=${customer.id})}">編集</a>
+	
+	<form th:action="@{/customers/{id}/delete(id=${customer.id})}" method="post"
+	onsubmit="return confirm('この顧客を削除してもよろしいですか？');">
+		<button class="delete-button" type="submit">削除</button>
+	</form>
+	</div>
+	<a class="back-button" th:href="@{/customers}">顧客一覧に戻る</a>
+	
+</body>
+</html>

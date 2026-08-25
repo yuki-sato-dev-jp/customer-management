@@ -1,0 +1,171 @@
+@charset "UTF-8";
+
+body{
+	font-family: Arial, sans-serif;
+	margin:40px;
+}
+
+h1{
+	margin-bottom: 20px;
+}
+
+table{
+	border-collapse: collapse;
+	width: 100%;
+}
+
+th,
+td{
+	border: 1px solid #ccc;
+	padding: 10px;
+	text-align: left;
+}
+
+th{
+	background-color: #f5f5f5;
+}
+
+button,
+a{
+	margin: 5px;
+}
+
+form{
+	margin-top: 20px;
+	max-width: 500px;
+}
+
+form div {
+	margin-bottom: 15px;
+}
+
+label {
+	display: block;
+	margin-bottom: 5px;
+	font-weight: bold;
+}
+
+input[type="text"],input[type="email"],input[type="tel"]{
+	width:100%;
+	padding: 8px;
+	box-sizing: border-box;
+}
+
+button{
+	padding: 8px 16px;
+	border: none;
+	cursor: pointer;
+}
+
+.error {
+	color: red;
+	font-size: 14px;
+}
+
+.customer-info {
+	max-width: 600px;
+	padding: 20px;
+	border: 1px solid #ccc;
+	margin-top: 20px;
+}
+
+.customer-info p {
+	margin: 10px 0;
+}
+
+.detail-actions {
+	display: flex;
+	align-items: center;
+	margin-top: 20px;
+}
+
+.detail-actions form {
+	margin: 0;
+}
+
+.edit-button,.delete-button {
+	display: inline-block;
+	padding: 8px 16px;
+	margin: 5px;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+.edit-button {
+	background-color: #eee;
+}
+
+.delete-button {
+	background-color: #dc3545;
+	color: white;
+}
+
+.customer-actions {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	margin-bottom: 20px;
+}
+
+.customer-actions form {
+	display: flex;
+	margin: 0;
+}
+
+.customer-actions input {
+	width: 250px;
+}
+
+.new-customer-button {
+	display: inline-block;
+	padding: 8px 16px;
+	background-color: #eee;
+	text-decoration: none;
+}
+
+.detail-button {
+	display: inline-block;
+	padding: 6px 12px;
+	background-color: #eee;
+	text-decoration: none;
+}
+
+.no-result {
+	text-align: center;
+	padding: 20px;
+}
+
+.back-button {
+	display: inline-block;
+	padding: 8px 16px;
+	margin: 5px;
+	text-decoration: none;
+	background-color: #eee;
+}
+
+input:focus {
+	outline: none;
+	border: 2px solid #888;
+}
+
+.customer-row {
+	display: flex;
+	padding: 12px 0;
+	border-bottom: 1px solid #eee;
+}
+
+.customer-label {
+	width: 120px;
+	font-weight: bold;
+}
+
+.edit-button:hover,
+.back-button:hover,
+.new-customer-button:hover,
+.detail-button:hover {
+	background-color: #ddd;
+}
+
+.delete-button:hover{
+	background-color: #b02a37;
+}

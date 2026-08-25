@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>顧客一覧</title>
+<link rel="stylesheet" th:href="@{/style.css}">
+</head>
+<body>
+	<h1>顧客一覧</h1>
+	<div class="customer-actions">
+	<form th:action="@{/customers/search}" method="get">
+		<input type="text" name="name" placeholder="名前で検索">
+		<button type="submit">検索</button>
+	</form>
+	<a class="new-customer-button" th:href="@{/customers/new}">新しい顧客を登録</a>
+	
+	</div>
+	<table>
+		<thead>
+			<tr>
+				<th>ID</th>
+				<th>名前</th>
+				<th>メール</th>
+				<th>電話</th>
+			</tr>
+		</thead>
+		<tbody>
+			<tr th:if="${#lists.isEmpty(customers)}">
+				<td class="no-result" colspan="5">該当する顧客が見つかりませんでした。</td>
+			</tr>
+			<tr th:each="customer : ${customers}">
+				<td th:text="${customer.id}"></td>
+				<td th:text="${customer.name}"></td>
+				<td th:text="${customer.email}"></td>
+				<td th:text="${customer.phone}"></td>
+				<td>
+					<a class="detail-button" th:href="@{/customers/{id}(id=${customer.id})}">詳細</a>
+				</td>
+			</tr>
+		</tbody>
+	</table>
+</body>
+</html>
